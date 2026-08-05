@@ -1,0 +1,246 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&family=Mitr:wght@300;400;500&family=Dancing+Script:wght@600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+#app{width:100%;min-height:580px;position:relative;overflow:hidden;border-radius:16px;font-family:'Sarabun',sans-serif}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px;text-align:center;transition:opacity 0.7s ease,transform 0.7s ease;opacity:0;pointer-events:none;transform:translateX(60px)}
+.slide.active{opacity:1;pointer-events:all;transform:translateX(0)}
+.slide.exit{opacity:0;transform:translateX(-60px)}
+
+/* slide 1 — cover */
+#s1{background:#0d0020}
+#s1 .lock-icon{font-size:64px;margin-bottom:16px;display:block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#s1 h2{font-family:'Dancing Script',cursive;font-size:38px;color:#fff;margin-bottom:8px;text-shadow:0 0 30px rgba(255,100,200,0.6)}
+#s1 p{font-size:15px;color:rgba(255,200,230,0.7);font-weight:300;margin-bottom:32px}
+.star-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.s{position:absolute;background:#fff;border-radius:50%;animation:twink var(--d) ease-in-out infinite alternate}
+@keyframes twink{from{opacity:var(--a)}to{opacity:1}}
+
+/* slide 2 — polaroid wall */
+#s2{background:#1a0a2e}
+#s2 .wall{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+.polaroid{background:#fff;padding:12px 12px 36px;border-radius:4px;transform:rotate(var(--r));position:relative;transition:transform 0.3s;cursor:default;width:120px}
+.polaroid:hover{transform:rotate(0deg) scale(1.08);z-index:10}
+.polaroid .img{width:96px;height:80px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:32px}
+.polaroid .cap{font-size:11px;color:#555;margin-top:8px;font-family:'Sarabun',sans-serif;font-weight:500}
+#s2 p{font-size:15px;color:rgba(255,210,240,0.85);font-weight:300;max-width:360px}
+
+/* slide 3 — letter */
+#s3{background:#120828}
+.letter{background:#fffdf5;border-radius:8px;padding:28px 28px 32px;max-width:420px;width:100%;text-align:left;position:relative;border:1px solid rgba(200,180,150,0.4)}
+.letter::before{content:'';position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:10px solid #fffdf5}
+.letter .date{font-size:12px;color:#a09070;text-align:right;margin-bottom:14px;font-weight:300}
+.letter .body{font-size:14px;line-height:1.9;color:#4a3828;font-weight:400}
+.letter .body span{color:#c0306e;font-weight:500}
+.letter .sig{margin-top:16px;font-family:'Dancing Script',cursive;font-size:20px;color:#c0306e;text-align:right}
+
+/* slide 4 — reasons */
+#s4{background:#0a1428}
+#s4 h2{font-family:'Mitr',sans-serif;font-size:22px;color:#80c0ff;margin-bottom:24px;font-weight:400;letter-spacing:1px}
+.reasons{display:flex;flex-direction:column;gap:10px;max-width:400px;width:100%}
+.reason-item{display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(100,160,255,0.2);border-radius:10px;padding:12px 14px;text-align:left;opacity:0;transform:translateX(30px);transition:all 0.5s ease}
+.reason-item.show{opacity:1;transform:translateX(0)}
+.reason-num{font-size:18px;flex-shrink:0;margin-top:1px}
+.reason-text{font-size:14px;color:rgba(220,240,255,0.9);line-height:1.6;font-weight:300}
+.reason-text strong{color:#80c8ff;font-weight:500}
+
+/* slide 5 — confession */
+#s5{background:#0d001f}
+.heart-big{font-size:72px;display:block;margin-bottom:12px;animation:heartbeat 0.9s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.12)}70%{transform:scale(1)}}
+#s5 h1{font-family:'Dancing Script',cursive;font-size:52px;color:#fff;margin-bottom:8px;text-shadow:0 0 40px rgba(255,80,180,0.7)}
+#s5 .sub{font-size:17px;color:rgba(255,200,230,0.85);margin-bottom:24px;font-weight:300;font-family:'Sarabun',sans-serif}
+.final-row{display:flex;gap:12px}
+.btn-yes{padding:14px 28px;border-radius:50px;border:none;background:#e91e8c;color:#fff;font-size:15px;font-family:'Sarabun',sans-serif;font-weight:500;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;box-shadow:0 4px 20px rgba(233,30,140,0.5)}
+.btn-yes:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(233,30,140,0.65)}
+.btn-no{padding:14px 28px;border-radius:50px;border:1.5px solid rgba(255,150,200,0.4);background:transparent;color:rgba(255,180,220,0.7);font-size:15px;font-family:'Sarabun',sans-serif;cursor:pointer;transition:all 0.2s;position:relative}
+.btn-no:hover{border-color:rgba(255,150,200,0.1);color:rgba(255,180,220,0.3)}
+
+/* slide 6 — accepted */
+#s6{background:#050015}
+#s6 .celebrate{font-size:60px;display:block;animation:spin 1s ease-out forwards}
+@keyframes spin{from{transform:rotate(-30deg) scale(0)}to{transform:rotate(0) scale(1)}}
+#s6 h2{font-family:'Dancing Script',cursive;font-size:40px;color:#fff;margin:16px 0 8px;text-shadow:0 0 30px rgba(255,150,200,0.6)}
+#s6 p{font-size:15px;color:rgba(255,220,240,0.85);font-weight:300;max-width:340px}
+canvas#confetti{position:absolute;inset:0;pointer-events:none;border-radius:16px}
+
+/* nav */
+.nav{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;z-index:20}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.25);cursor:pointer;transition:all 0.3s}
+.dot.on{background:#ff6eb4;width:24px;border-radius:4px}
+.nav-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:background 0.2s}
+.nav-btn:hover{background:rgba(255,255,255,0.2)}
+
+/* progress bar */
+.progress{position:absolute;top:0;left:0;height:3px;background:rgba(255,110,180,0.8);border-radius:3px;transition:width 0.5s ease;z-index:20}
+</style>
+
+<div id="app">
+  <div class="progress" id="prog"></div>
+
+  <div class="slide active" id="s1">
+    <div class="star-bg" id="starbg"></div>
+    <span class="lock-icon">🔐</span>
+    <h2>มีอะไรอยากบอกข้าวฟ่าง</h2>
+    <p>กดเพื่อเปิดดูทีละหน้าเลยนะ</p>
+    <button class="btn-yes" onclick="next()" style="margin-top:0">เปิดดูเลย 👀</button>
+  </div>
+
+  <div class="slide" id="s2">
+    <div class="wall">
+      <div class="polaroid" style="--r:-5deg"><div class="img" style="background:#ffe4f0">🌅</div><div class="cap">ตอนเจอกันครั้งแรก</div></div>
+      <div class="polaroid" style="--r:3deg"><div class="img" style="background:#e4f0ff">🍜</div><div class="cap">กินข้าวด้วยกัน</div></div>
+      <div class="polaroid" style="--r:-2deg"><div class="img" style="background:#fff4e4">🌙</div><div class="cap">คืนดาวเต็มฟ้า</div></div>
+    </div>
+    <p>ทุกช่วงเวลากับอ้วน<br>เค้าจำไว้ทุกวินาที 🥺</p>
+  </div>
+
+  <div class="slide" id="s3">
+    <div class="letter">
+      <div class="date">วันที่เค้าตัดสินใจบอกความจริง</div>
+      <div class="body">
+        ถึง<span>ข้าวฟ่าง</span>...<br><br>
+        ไม่บอกดีกว่า 55555 😊<br><br>
+        อ้วนไม่รู้หรอกว่า<span>แค่เสียงหัวเราะของอ้วน</span> ทำให้วันธรรมดาๆ กลายเป็นวันที่ดีที่สุดในชีวิต
+      </div>
+      <div class="sig">ด้วยรัก 💌</div>
+    </div>
+  </div>
+
+  <div class="slide" id="s4">
+    <h2>เหตุผลที่คิดถึงอ้วน</h2>
+    <div class="reasons" id="reasons">
+      <div class="reason-item"><span class="reason-num">💛</span><div class="reason-text"><strong>รอยยิ้มของอ้วน</strong> ทำให้โลกดูสดใสขึ้นทันที</div></div>
+      <div class="reason-item"><span class="reason-num">💛</span><div class="reason-text"><strong>อ้วนใจดีกับทุกคน</strong> แบบที่หาได้ยากมากในโลกนี้</div></div>
+      <div class="reason-item"><span class="reason-num">💛</span><div class="reason-text"><strong>อยู่ข้างๆ อ้วน</strong> แล้วรู้สึกอบอุ่น ไม่ต้องทำอะไรเลย</div></div>
+      <div class="reason-item"><span class="reason-num">💛</span><div class="reason-text">ฉันอยากให้<strong>อ้วนอยู่ในทุกวัน</strong>ของชีวิตอ้าย</div></div>
+    </div>
+  </div>
+
+  <div class="slide" id="s5">
+    <span class="heart-big">💗</span>
+    <h1>รักอ้วนนะงั้บบบบ</h1>
+    <p class="sub">ต้องรักกลับนะ 🥺</p>
+    <div class="final-row">
+      <button class="btn-yes" onclick="accept()">ได้เลย! 💕</button>
+      <button class="btn-no" id="nope" onmouseover="runaway()" onclick="runaway()">ยังคิดอยู่</button>
+    </div>
+  </div>
+
+  <div class="slide" id="s6">
+    <canvas id="confetti"></canvas>
+    <span class="celebrate">🎊</span>
+    <h2>ยินดีมากเลยนะ!</h2>
+    <p>ขอบคุณที่ตอบรับความรู้สึกจั๊บบบ<br>รักข้าวฟ่างที่สุดเลยนะ 💖</p>
+  </div>
+
+  <div class="nav" id="nav">
+    <button class="nav-btn" onclick="prev()">‹</button>
+    <div id="dots"></div>
+    <button class="nav-btn" onclick="next()">›</button>
+  </div>
+</div>
+
+<script>
+const TOTAL = 6;
+let cur = 0;
+let confRunning = false;
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prog = document.getElementById('prog');
+const dotsEl = document.getElementById('dots');
+
+function buildDots(){
+  dotsEl.innerHTML='';
+  for(let i=0;i<TOTAL;i++){
+    const d=document.createElement('div');
+    d.className='dot'+(i===cur?' on':'');
+    d.onclick=()=>goTo(i);
+    dotsEl.appendChild(d);
+  }
+}
+function updateProg(){
+  prog.style.width=((cur+1)/TOTAL*100)+'%';
+}
+
+function goTo(n){
+  if(n<0||n>=TOTAL)return;
+  slides[cur].classList.remove('active');
+  slides[cur].classList.add('exit');
+  setTimeout(()=>slides[cur]&&slides[cur].classList.remove('exit'),700);
+  cur=n;
+  slides[cur].classList.add('active');
+  buildDots();
+  updateProg();
+  if(cur===3) animateReasons();
+  if(cur===5) startConfetti();
+}
+function next(){goTo(cur+1)}
+function prev(){goTo(cur-1)}
+
+function animateReasons(){
+  const items=document.querySelectorAll('.reason-item');
+  items.forEach((el,i)=>{el.classList.remove('show');setTimeout(()=>el.classList.add('show'),i*200+100);});
+}
+
+function runaway(){
+  const btn=document.getElementById('nope');
+  const max=160;
+  const x=(Math.random()-0.5)*max;
+  const y=(Math.random()-0.5)*60;
+  btn.style.transform=`translate(${x}px,${y}px)`;
+  setTimeout(()=>btn.style.transform='',600);
+}
+function accept(){goTo(5)}
+
+function startConfetti(){
+  if(confRunning)return;
+  confRunning=true;
+  const canvas=document.getElementById('confetti');
+  const ctx=canvas.getContext('2d');
+  const app=document.getElementById('app');
+  canvas.width=app.offsetWidth; canvas.height=app.offsetHeight;
+  const colors=['#ff6eb4','#ff4da6','#e040fb','#ffb3d9','#fff176','#80c8ff','#a5d6a7'];
+  const particles=[];
+  for(let i=0;i<120;i++){
+    particles.push({
+      x:Math.random()*canvas.width,y:-20-Math.random()*200,
+      w:6+Math.random()*6,h:3+Math.random()*4,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      vx:(Math.random()-0.5)*2,vy:2+Math.random()*3,
+      rot:Math.random()*360,vrot:(Math.random()-0.5)*8,
+      alpha:1
+    });
+  }
+  function frame(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive=false;
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vrot;
+      if(p.y>canvas.height-40)p.alpha-=0.025;
+      if(p.alpha>0){alive=true;}
+      ctx.save();
+      ctx.globalAlpha=Math.max(0,p.alpha);
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    });
+    if(alive)requestAnimationFrame(frame);
+    else{ctx.clearRect(0,0,canvas.width,canvas.height);confRunning=false;}
+  }
+  requestAnimationFrame(frame);
+}
+
+const starbg=document.getElementById('starbg');
+for(let i=0;i<60;i++){
+  const s=document.createElement('div');s.className='s';
+  const sz=Math.random()*2.5+0.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*2+1).toFixed(1)}s;--a:${(Math.random()*0.3+0.15).toFixed(2)}`;
+  starbg.appendChild(s);
+}
+
+buildDots();updateProg();
+</script>
